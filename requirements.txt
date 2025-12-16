@@ -1,0 +1,22 @@
+
+Capstone: AI as Security Reviewer
+Project Title
+AI as Security Reviewer to check the code quality and suggest changes with respect to security for Infra resources
+Objective
+Develop an AI agent that reviews IaC code, checks the code quality and compares security measures against official azure security baselines for infrastructure resources, and provides actionable suggestions. The agent aims to left shift security in development life cycle and enhance overall code quality and security.
+Prerequisites
+-	Azure Subscription
+-	Azure AI Foundry
+-	Azure OpenAI model deployments
+-	Microsoft Cloud Security Benchmarks Knowledge Base (Azure AI Search/Vector Store/ Local Storage)
+Reference Architecture
+-	Agentic AI Framework: Langgraph/Semantic Kernel Agent Structure
+-	Resource Graphs: Create resource graph/mapping with resource type against instances with attributes making it easier to compare against security baselines
+-	Comparison and recommendations: Compare resource attributes against security baselines and provide actionable recommendations.
+High Level Design:
+-	There should be a preprocessing stage that chunks the codebase to create a resource graph/mapping that contains resources with their attributes and connected resources
+-	Prepare knowledge base with Microsoft Cloud Security Benchmarks, could be stored in Azure AI Search, Vector Store or locally.
+-	The agent will process those chunks and identify the resource type it’s processing and compare that against the security baselines in the knowledge base and provides recommendations.
+Examples:
+ 
+ 
