@@ -1,0 +1,56 @@
+# AI Security Reviewer - Python Dependencies
+
+# Core Framework - AI Agents
+semantic-kernel>=1.0.0
+
+# Azure Services
+azure-identity>=1.15.0
+azure-ai-inference>=1.0.0b1
+openai>=1.0.0
+azure-search-documents>=11.4.0
+azure-mgmt-resource>=23.0.0
+azure-core>=1.29.0
+
+# IaC Parsers
+pyhcl2>=0.3.0
+python-hcl2>=4.3.0
+pybicep>=0.1.0
+PyYAML>=6.0.1
+
+# Graph and Data Processing
+networkx>=3.2
+pandas>=2.1.0
+numpy>=1.24.0
+
+# Text Processing and Embeddings
+tiktoken>=0.5.0
+sentence-transformers>=2.3.0
+chromadb>=0.4.22
+
+# CLI and UI
+click>=8.1.7
+rich>=13.7.0
+tabulate>=0.9.0
+
+# Configuration and Environment
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Utilities
+requests>=2.31.0
+aiohttp>=3.9.0
+jsonschema>=4.20.0
+tenacity>=8.2.3
+
+# Testing and Development
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+black>=23.12.0
+flake8>=7.0.0
+mypy>=1.8.0
+
+# Logging and Monitoring
+structlog>=24.1.0
+python-json-logger>=2.0.7
