@@ -87,13 +87,13 @@ class SemanticKernelCoordinator:
             return f"Analyzed {resource_count} resources for security issues"
         
         # Add plugins to kernel
-        self.kernel.add_plugin(
+        self.kernel.add_function(
             plugin_name="IaCParser",
-            functions=[parse_files_plugin]
+            function=parse_files_plugin
         )
-        self.kernel.add_plugin(
+        self.kernel.add_function(
             plugin_name="SecurityAnalyzer",
-            functions=[analyze_security_plugin]
+            function=analyze_security_plugin
         )
     
     def execute(

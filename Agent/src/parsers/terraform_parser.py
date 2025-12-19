@@ -50,6 +50,21 @@ class TerraformParser(BaseParser):
                         )
                         self.resources.append(resource_def)
         
+        # Parse module blocks (treat as resources)
+        if 'module' in self.parsed_data:
+            for module_blocks in self.parsed_data['module']:
+                for module_name, module_config in module_blocks.items():
+                    # Infer resource type from module source path
+                    source = module_config.get('source', [''])[0] if isinstance(module_config.get('source'), list) else module_config.get('source', '')
+                    resource_type = self._infer_type_from_module_source(source)
+                    
+                    resource_def = self._create_resource_definition(
+                        resource_type=resource_type,
+                        resource_name=module_name,
+                        properties=module_config
+                    )
+                    self.resources.append(resource_def)
+        
         return self.resources
     
     def _create_resource_definition(
@@ -82,6 +97,30 @@ class TerraformParser(BaseParser):
             source_file=self.file_path,
             line_number=0
         )
+    
+    def _infer_type_from_module_source(self, source: str) -> str:
+        """Infer Azure resource type from module source path."""
+        source_lower = source.lower()
+        
+        # Map module source keywords to Azure types
+        if 'storage' in source_lower or 'storageaccount' in source_lower:
+            return 'Microsoft.Storage/storageAccounts'
+        elif 'keyvault' in source_lower or 'vault' in source_lower:
+            return 'Microsoft.KeyVault/vaults'
+        elif 'virtualmachine' in source_lower or 'compute' in source_lower:
+            return 'Microsoft.Compute/virtualMachines'
+        elif 'sql' in source_lower and 'server' in source_lower:
+            return 'Microsoft.Sql/servers'
+        elif 'kubernetes' in source_lower or 'aks' in source_lower or 'managedcluster' in source_lower:
+            return 'Microsoft.ContainerService/managedClusters'
+        elif 'postgresql' in source_lower:
+            return 'Microsoft.DBforPostgreSQL/servers'
+        elif 'mysql' in source_lower:
+            return 'Microsoft.DBforMySQL/servers'
+        elif 'cosmosdb' in source_lower:
+            return 'Microsoft.DocumentDB/databaseAccounts'
+        
+        return f'Module:{source}'
     
     def _map_terraform_to_azure_type(self, tf_type: str) -> str:
         """Map Terraform resource type to Azure resource type."""

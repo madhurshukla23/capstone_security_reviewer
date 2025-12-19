@@ -72,14 +72,18 @@ def scan(
     click.echo("=" * 80)
     click.echo()
     
-    path_obj = Path(path)
+    path_obj = Path(path).resolve()
     
     # Determine if path is file or directory
+    if not path_obj.exists():
+        click.echo(f"❌ Error: Path does not exist: {path}", err=True)
+        sys.exit(1)
+    
     if path_obj.is_file():
         click.echo(f"📄 Scanning file: {path}")
         file_paths = [str(path_obj)]
         directory_path = None
-    elif path_obj.is_directory():
+    elif path_obj.is_dir():
         click.echo(f"📁 Scanning directory: {path}")
         click.echo(f"   Recursive: {recursive}")
         file_paths = None
